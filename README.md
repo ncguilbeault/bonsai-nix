@@ -14,7 +14,7 @@ A Nix flake that installs [Bonsai-rx](https://bonsai-rx.org/) on Linux and macOS
 - `homeManagerModules.bonsai` — a Home Manager module exposing `programs.bonsai`. Adds the resolved package to `home.packages`.
 - `nixosModules.bonsai` — a NixOS module exposing the same `programs.bonsai` interface. Adds the resolved package to `environment.systemPackages` for a system-wide install.
 
-Both modules share a common backbone (`nix/common.nix`) that declares submodule options under `programs.bonsai.wine` (version, sha256, variant, mirror, patches, replaceUpstreamPatches, withWinetricks, extraEnv, winePrefixes, prefixName), `programs.bonsai.bonsai` (version, sha256, mirror, prefixName, wineArch, winetricksVerbs, winetricksArgs, winetricksMarkerTag, installerArgs, extraEnv, bundleWine, winePrefixes) `programs.bonsai.nvidiaLibs` (enable, version, sha256, mirror), `programs.bonsai.cudaRuntime` (enable, package) and `programs.bonsai.python` (enable, version, sha256, mirror, installerArgs, packages), plus an `installWine` toggle declared by each install-site wrapper.
+Both modules share a common backbone (`nix/common.nix`) that declares submodule options under `programs.bonsai.wine` (version, sha256, variant, mirror, patches, replaceUpstreamPatches, withWinetricks, extraEnv, winePrefixes, prefixName), `programs.bonsai.bonsai` (version, sha256, mirror, prefixName, wineArch, winetricksVerbs, winetricksArgs, winetricksMarkerTag, windowsVersion, installerArgs, extraEnv, bundleWine, winePrefixes) `programs.bonsai.nvidiaLibs` (enable, version, sha256, mirror), `programs.bonsai.cudaRuntime` (enable, package) and `programs.bonsai.python` (enable, version, sha256, mirror, installerArgs, packages), plus an `installWine` toggle declared by each install-site wrapper.
 
 ## Quick start
 
@@ -51,6 +51,10 @@ nix run github:ncguilbeault/bonsai-nix#wine -- winecfg
 bonsai-wine wine reg add 'HKCU\Software\Wine\X11 Driver' /v UseEGL /t REG_SZ /d N /f
 ```
 
+### Windows version
+
+`bonsai-setup` sets the Windows version the prefix reports to Windows 10 (`winecfg /v win10`) on every run, after winetricks. The `dotnet48` winetricks verb leaves the prefix reporting Windows 7, which installers that require a later Windows, such as python.org's, refuse. In the modules the version is `programs.bonsai.bonsai.windowsVersion`, a winecfg version name; `null` leaves the prefix's version as it is. It can be changed by hand with `bonsai-wine winecfg /v <version>`, until the next run of `bonsai-setup`.
+
 ## CUDA support (nvidia-libs)
 
 The `-cuda` package variants (and the `programs.bonsai.nvidiaLibs.enable` module option) bundle the prebuilt [nvidia-libs](https://github.com/SveSop/nvidia-libs) release, which provides `nvcuda`, `nvml`, `nvcuvid`/`nvencodeapi`, `nvoptix` and `nvapi` for Wine.
@@ -69,7 +73,7 @@ Requirements: the proprietary NVIDIA driver on the host (branch 580+ recommended
 
 ## Python in the prefix (Bonsai.Scripting.Python)
 
-The `-python` package variants (and the `programs.bonsai.python.enable` module option) run the official python.org Windows installer inside the prefix on first run, unattended (`/quiet InstallAllUsers=1 PrependPath=1 Include_test=0 Include_launcher=0` by default). This installs to `C:\Program Files\Python<XY>` and prepends it to the system `PATH` in the prefix registry, which is how `Bonsai.Scripting.Python` finds the runtime when `PythonHome` is left empty: it searches `PATH` for `python.exe` and derives the DLL name (`python312.dll`) from the install directory's leaf name. Keep `InstallAllUsers=1` and `PrependPath=1` if you change `installerArgs`. The default is Python 3.12.10, the last 3.12 release with Windows binaries; pythonnet 3.0.5 (used by Bonsai.Scripting.Python) supports 3.7 through 3.13.
+The `-python` package variants (and the `programs.bonsai.python.enable` module option) run the official python.org Windows installer inside the prefix on first run, unattended (`/quiet InstallAllUsers=1 PrependPath=1 Include_test=0 Include_launcher=0` by default). This installs to `C:\Program Files\Python<XY>` and prepends it to the system `PATH` in the prefix registry, which is how `Bonsai.Scripting.Python` finds the runtime when `PythonHome` is left empty: it searches `PATH` for `python.exe` and derives the DLL name (`python312.dll`) from the install directory's leaf name. Keep `InstallAllUsers=1` and `PrependPath=1` if you change `installerArgs`. The installer requires Windows 8.1 or later; see [Windows version](#windows-version). The default is Python 3.12.10, the last 3.12 release with Windows binaries; pythonnet 3.0.5 (used by Bonsai.Scripting.Python) supports 3.7 through 3.13.
 
 ```sh
 nix profile install github:ncguilbeault/bonsai-nix#bonsai-python
