@@ -91,7 +91,7 @@ Each pin is built once and shared by the release sets that use it:
 | 2.9.0 | `wine_11_8` | `nvidia-libs_1_0_2_nvcuda_772b344` | `nvcuda_772b344` | `cuda-redist_12_8_cudnn9_25_0` | `python-installer_3_12_10` | `mingit_2_56_1` |
 | 2.9.1 | `wine_11_12` | `nvidia-libs_1_0_2_nvcuda_772b344` | `nvcuda_772b344` | `cuda-redist_12_8_cudnn9_25_0` | `python-installer_3_12_10` | `mingit_2_56_1` |
 | 2.9.2 | `wine_11_22` | `nvidia-libs_1_0_2_nvcuda_772b344` | `nvcuda_772b344` | `cuda-redist_12_8_cudnn9_25_0` | `python-installer_3_12_10` | `mingit_2_56_1` |
-| 2.9.3 | `wine_11_22` | `nvidia-libs_1_0_5` | bundled with nvidia-libs | `cuda-redist_13_5_cudnn9_28_1` | `python-installer_3_12_10` | `mingit_2_56_1` |
+| 2.9.3 | `wine_11_22` | `nvidia-libs_1_0_5` | bundled with nvidia-libs | `cuda-redist_12_8_cudnn9_25_0` | `python-installer_3_12_10` | `mingit_2_56_1` |
 
 Since a package name stands for one pin, the flake's packages fail to evaluate with an error when two release sets carry different pins for the same version of a dependency (or the same nvcuda revision).
 

@@ -93,42 +93,6 @@ let
     version = "2.56.1";
     sha256 = "sha256-SpKFC26RfaT9AQZpthS1Xcz1sOwzOlNMxL5HAN/v2v0=";
   };
-
-  cudaRedist_13_5 = {
-    version = "13.5-cudnn9.28.1";
-    components = [
-      {
-        name = "cuda_cudart";
-        path = "cuda/redist/cuda_cudart/windows-x86_64/cuda_cudart-windows-x86_64-13.5.37-archive.zip";
-        sha256 = "sha256-75dHsTvSwsGZpfJ1a1bJTQtazwRVbOle9GSRIu6bdSo=";
-      }
-      {
-        name = "libcublas";
-        path = "cuda/redist/libcublas/windows-x86_64/libcublas-windows-x86_64-13.10.0.20-archive.zip";
-        sha256 = "sha256-Ro2Q/1aA/Qj9kTDm5EPG4Mk08vmLauQYmWC52QOeiWk=";
-      }
-      {
-        name = "libcufft";
-        path = "cuda/redist/libcufft/windows-x86_64/libcufft-windows-x86_64-12.5.0.14-archive.zip";
-        sha256 = "sha256-tNBtc1uFZfnrHF/xVgeOjCQOsCWhWPlRqZzAzARxLzs=";
-      }
-      {
-        name = "libcurand";
-        path = "cuda/redist/libcurand/windows-x86_64/libcurand-windows-x86_64-10.4.5.25-archive.zip";
-        sha256 = "sha256-SvMdb3xWCgHDvG61ZbI+q4jHerZIc4WWwyTSnB6Z1D4=";
-      }
-      {
-        name = "cuda_nvrtc";
-        path = "cuda/redist/cuda_nvrtc/windows-x86_64/cuda_nvrtc-windows-x86_64-13.5.37-archive.zip";
-        sha256 = "sha256-RdDo35bejHjk1rvH2+0/AlsR5VGnJZWVnaqr24eSeNo=";
-      }
-      {
-        name = "cudnn";
-        path = "cudnn/redist/cudnn/windows-x86_64/cudnn-windows-x86_64-9.28.1.4_cuda13-archive.zip";
-        sha256 = "sha256-WWOod2gDosN3Kltx7Lsny6gZdzIWEvXXlMBGivTl5ms=";
-      }
-    ];
-  };
 in
 {
   "2.9.0" = {
@@ -165,7 +129,7 @@ in
     bonsai.sha256 = "sha256-jdQZzD7tRnoewlj5wU4Jt9in1hK4/jG7jRtIUN/zAR8=";
     wine = wine_11_22;
     nvidiaLibs = nvidiaLibs_1_0_5;
-    cudaRedist = cudaRedist_13_5;
+    cudaRedist = cudaRedist_12_8;
     python = python_3_12_10;
     git = git_2_56_1;
   };
